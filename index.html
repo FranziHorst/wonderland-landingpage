@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Wonderland — UX/UI Design Strategie aus Hamburg</title>
+  <meta name="description" content="Studio Wonderland: UX/UI Design Strategie für B2B SaaS aus Hamburg & Remote DACH. Eine Reise durch den Kaninchenbau.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <!-- ?v= bei jeder Änderung an CSS/JS hochzählen — der lokale Server
+       sendet keine Cache-Header, sonst lädt der Browser die alte Datei -->
+  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫖</text></svg>">
+  <noscript><style>#preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Direkt zum Inhalt springen</a>
+
+<!-- ══════════ Preloader: der Fall beginnt ══════════ -->
+<div id="preloader" class="preloader">
+  <div class="preloader-inner">
+    <p class="preloader-label">Folge dem weißen Kaninchen</p>
+    <div class="preloader-lottie" id="preloaderLottie" aria-hidden="true"></div>
+  </div>
+  <div class="preloader-curtain"></div>
+</div>
+
+<!-- ══════════ Fixe Rahmen-Elemente ══════════ -->
+<div class="chapter-marker" aria-hidden="true">
+  <span class="chapter-num" id="chapterNum">00</span>
+  <span class="chapter-name" id="chapterName">Der Eingang</span>
+</div>
+
+<div class="rabbit-track" aria-hidden="true">
+  <div class="rabbit-line"><span class="rabbit-fill" id="rabbitFill"></span></div>
+  <div class="rabbit-runner" id="rabbitRunner"><i data-lucide="rabbit"></i></div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a class="logo" href="#top">
+      <!-- Zylinder des Hutmachers: oben ausgestellte Krone, Band, breite Krempe -->
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"
+           fill="none" stroke="currentColor" stroke-width="1.9"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.6 6.4Q16 4.2 22.4 6.4L20.8 19.6Q16 21.2 11.2 19.6Z"/>
+        <path d="M10.8 15.2Q16 16.8 21.2 15.2"/>
+        <path d="M4 18.4Q16 26 28 18.4"/>
+      </svg>
+      <span>Studio Wonderland</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#projekte">Projekte</a></li>
+      <li><a href="#prozess">Prozess</a></li>
+      <li><a href="#ueber">Über mich</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-small" href="#kontakt">Kontakt</a>
+      <button class="nav-burger" id="navBurger" aria-label="Menü öffnen" aria-expanded="false"><i data-lucide="menu"></i></button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ══════════ 00 · Hero ══════════ -->
+  <section class="hero" id="top" data-chapter="00" data-chapter-name="Der Eingang">
+    <div class="hero-veil" aria-hidden="true"></div>
+
+    <!-- Die lange Tafel: gedeckt mit Kannen, Tassen und Keksen.
+         Beim Scrollen hebt das Geschirr von der Tischdecke ab. -->
+    <div class="tea-hero" aria-hidden="true">
+      <svg class="tea-svg" viewBox="0 0 1100 300" preserveAspectRatio="xMidYMax meet">
+
+        <!-- Tea Party Icons - 20px Abstand zwischen Icons -->
+        <image href="1.svg" x="245" y="166" width="70" height="70" class="tea-piece"/>
+        <image href="2.svg" x="335" y="166" width="70" height="70" class="tea-piece"/>
+        <image href="3.svg" x="425" y="166" width="70" height="70" class="tea-piece"/>
+        <image href="4.svg" x="515" y="166" width="70" height="70" class="tea-piece"/>
+        <image href="5.svg" x="605" y="166" width="70" height="70" class="tea-piece"/>
+        <image href="6.svg" x="695" y="166" width="70" height="70" class="tea-piece"/>
+        <image href="7.svg" x="785" y="166" width="70" height="70" class="tea-piece"/>
+
+        <!-- Die Tafel selbst: nur Tischkante und Tuch, ohne Beine -->
+        <g class="tea-table-g">
+          <path class="t-cloth" d="M40 236v28q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0V236z"/>
+          <path class="t-line" d="M28 236h944"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal">UX/UI Design Strategie · Hamburg &amp; Remote DACH</p>
+      <h1 class="hero-title reveal">
+        Deine Software ist ein Uhrwerk.<br>
+        Dein Interface <em>köpft jeden Deal</em>.
+      </h1>
+      <p class="hero-sub reveal">
+        Schluss mit dem ständigen Stuhlrücken! Wir fegen deine alten Tassen vom Tisch.
+        Mit Research, Strategie und einem Design das selbst die Herzkönigin begeistert.
+      </p>
+      <p class="hero-badge reveal">
+        <i data-lucide="alarm-clock"></i>
+        <span>Neue Projekte ab <strong>Q3 2026</strong></span>
+      </p>
+    </div>
+    <a class="scroll-hint" href="#leistungen" aria-label="Weiter scrollen">
+      <span class="hint-line"></span>
+      <span class="hint-text">Scrollen &amp; fallen</span>
+    </a>
+  </section>
+
+  <!-- ══════════ 01 · Der Fall (gepinnte Szene) ══════════ -->
+  <section class="scene scene-fall" data-scene data-chapter="01" data-chapter-name="Der Fall" id="fall">
+    <div class="scene-sticky">
+      <div class="tunnel" id="tunnel" aria-hidden="true"></div>
+      <div class="drift" id="drift" aria-hidden="true">
+        <span class="drift-item"><i data-lucide="key-round"></i></span>
+        <span class="drift-item"><i data-lucide="alarm-clock"></i></span>
+        <span class="drift-item"><i data-lucide="cup-soda"></i></span>
+        <span class="drift-item"><i data-lucide="flask-round"></i></span>
+        <span class="drift-item"><i data-lucide="armchair"></i></span>
+        <span class="drift-item"><i data-lucide="book-open"></i></span>
+      </div>
+      <div class="scene-copy">
+        <p class="beat" data-beat>Dein Interface ist für deine User wie der Fall in den Kaninchenbau.</p>
+        <p class="beat" data-beat>Auf dem Weg nach unten fragen sich deine User: „Wo finde ich das Feature?"</p>
+        <p class="beat" data-beat>Unten angekommen, wissen deine User nicht mehr, wo der Weg ist.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 02 · Leistungen ══════════ -->
+  <section class="section" id="leistungen" data-chapter="02" data-chapter-name="Die Tafel">
+    <header class="section-head reveal">
+      <p class="eyebrow">Leistungen</p>
+      <h2>Alle an einem Tisch für dein Produkt</h2>
+      <p class="section-sub">Genau wie Alice stolperst du von „Eat Me" zu „Drink Me". Das nächste Feature bläht dein Produkt auf, das nächste Redesign lässt die Übersicht schrumpfen. Am Ende passt deine Software schlicht nicht mehr durch die Tür zum Markterfolg.</p>
+      <p class="section-sub">Wackelige Kartenstapel aus Anforderungen lösen dieses Problem nicht.</p>
+      <p class="section-sub">Ich helfe dir, die richtige Form zu finden. Zusammen mit 6 verlässlichen Charakteren bringe ich Strategie, Ordnung und klares UI-Design in dein System.</p>
+    </header>
+    <div class="cards-grid">
+      <article class="service-card reveal" style="--c:#6fb6e8">
+        <span class="service-num">Absolem</span>
+        <div class="service-icon"><i data-lucide="scan-search"></i></div>
+        <h3>UX/UI Audit</h3>
+        <p>Die Raupe hinterfragt mit stoischer Ruhe das System und stellt die eine entscheidende Frage: „Wer bist du?" Sie durchleuchtet dein Produkt ohne Vorurteile, deckt unlogische Hürden auf und zeigt exakt, an welchen Stellen deine Nutzer den Faden verlieren und abspringen.</p>
+      </article>
+      <article class="service-card reveal" style="--c:#a394dd">
+        <span class="service-num">Cheshire Cat</span>
+        <div class="service-icon"><i data-lucide="compass"></i></div>
+        <h3>Strategie &amp; Vision</h3>
+        <p>Die Grinsekatze kennt die Richtung und weiß: „Wenn du nicht weißt, wohin du willst, ist es egal, welchen Weg du nimmst." Sie behält das gesamte Wunderland im Auge und bringt deine Business-Ziele und die Bedürfnisse deiner Nutzer auf einen gemeinsamen, klaren Kurs.</p>
+      </article>
+      <article class="service-card reveal" style="--c:#dfae5c">
+        <span class="service-num">White Knight</span>
+        <div class="service-icon"><i data-lucide="map"></i></div>
+        <h3>UX Konzept</h3>
+        <p>Aus einem unübersichtlichen Knäuel an Anforderungen baut der Weiße Ritter eine durchdachte Konstruktion. Er übersetzt komplexe Feature-Wünsche in klare Wireframes und eine verständliche Logik, die deinen Nutzern jederzeit Orientierung gibt.</p>
+      </article>
+      <article class="service-card reveal" style="--c:#5ad7c3">
+        <span class="service-num">White Rabbit</span>
+        <div class="service-icon"><i data-lucide="flask-conical"></i></div>
+        <h3>Prototyping &amp; Testing</h3>
+        <p>Getrieben vom Motto „Keine Zeit, keine Zeit!" steht das Kaninchen für extrem hohes Tempo. Durch AI-gestütztes Rapid Prototyping testen wir Ideen frühzeitig mit echten Nutzern und sichern deine Entscheidungen ab, bevor teure Entwicklungszeit verstreicht.</p>
+      </article>
+      <article class="service-card reveal" style="--c:#e08aa8">
+        <span class="service-num">White Queen</span>
+        <div class="service-icon"><i data-lucide="pen-tool"></i></div>
+        <h3>UI Design</h3>
+        <p>Die Weiße Königin verwandelt reine Wireframe-Konzepte in ein strahlendes Gesamtkunstwerk. Sie gestaltet hochpräzise, barrierefreie und elegante Interfaces, die deine Nutzer vom ersten Klick an begeistern und nahtlos ans Ziel führen.</p>
+      </article>
+      <article class="service-card reveal" style="--c:#e08a4c">
+        <span class="service-num">Mad Hatter</span>
+        <div class="service-icon"><i data-lucide="crown"></i></div>
+        <h3>Stakeholder Management</h3>
+        <p>Wenn Business, Entwicklung und Design mit völlig unterschiedlichen Sprachen an einem Tisch sitzen, übernimmt der Hutmacher die Moderation. Er bündelt die verschiedenen Stimmen, übersetzt Anforderungen und bringt alle Parteien auf ein gemeinsames Ziel.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════ 03 · Das Kartenspiel (gepinnte Szene) ══════════ -->
+  <section class="scene scene-deck" data-scene data-chapter="03" data-chapter-name="Das Kartenspiel" id="projekte">
+    <div class="scene-sticky">
+      <header class="deck-head">
+        <p class="eyebrow">Projekte</p>
+        <h2>Das Kartenspiel<br>der Königin</h2>
+        <p class="deck-hint"><i data-lucide="hand"></i> Karte antippen oder überfahren zum Umdrehen</p>
+      </header>
+      <div class="deck" id="deck">
+        <button class="play-card" aria-haspopup="dialog" data-project="volkswagen" style="--j:-1">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <span class="corner tl">Q<i data-lucide="spade"></i></span>
+              <span class="card-suit"><i data-lucide="spade"></i></span>
+              <span class="card-title">Volkswagen<br>E-Mobility Webtools</span>
+              <span class="corner br">Q<i data-lucide="spade"></i></span>
+            </span>
+            <span class="card-face card-back">
+              <strong>Volkswagen</strong>
+              <p>E-Mobility Webtools: Konfigurations- und Beratungstools, die Elektromobilität für Kund:innen greifbar machen.</p>
+              <em>UX Konzept · Interface Design</em>
+              <span class="card-more">Mehr Details<i data-lucide="arrow-right"></i></span>
+            </span>
+          </span>
+        </button>
+        <button class="play-card suit-red" aria-haspopup="dialog" data-project="datahub" style="--j:0">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <span class="corner tl">A<i data-lucide="heart"></i></span>
+              <span class="card-suit"><i data-lucide="heart"></i></span>
+              <span class="card-title">DataHub<br>Europe</span>
+              <span class="corner br">A<i data-lucide="heart"></i></span>
+            </span>
+            <span class="card-face card-back">
+              <strong>DataHub Europe</strong>
+              <p>Eine interaktive Web-Experience, die komplexe Datenlandschaften erlebbar macht — vom abstrakten Datenraum zur klaren Story.</p>
+              <em>Interactive Experience · UX/UI</em>
+              <span class="card-more">Mehr Details<i data-lucide="arrow-right"></i></span>
+            </span>
+          </span>
+        </button>
+        <button class="play-card" aria-haspopup="dialog" data-project="ihk" style="--j:1">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <span class="corner tl">K<i data-lucide="club"></i></span>
+              <span class="card-suit"><i data-lucide="club"></i></span>
+              <span class="card-title">IHK Berlin<br>Zukunftsbild 2035</span>
+              <span class="corner br">K<i data-lucide="club"></i></span>
+            </span>
+            <span class="card-face card-back">
+              <strong>IHK Berlin</strong>
+              <p>„Zukunftsbild Berlin 2035": ein digitales Erlebnis, das Visionen für die Hauptstadt von morgen erzählt und diskutierbar macht.</p>
+              <em>Konzept · Digital Storytelling</em>
+              <span class="card-more">Mehr Details<i data-lucide="arrow-right"></i></span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 04 · Die Halle der Türen (gepinnte Szene) ══════════ -->
+  <section class="scene scene-doors" data-scene data-chapter="04" data-chapter-name="Die Halle der Türen" id="prozess">
+    <div class="scene-sticky">
+      <header class="doors-head">
+        <p class="eyebrow">Prozess</p>
+        <h2>Die Halle der Türen</h2>
+      </header>
+      <div class="doors" id="doors" aria-hidden="true">
+
+        <!-- 01 · Die winzige Tür — kaum knielhoch, mit übergroßem Schlüsselloch -->
+        <span class="door door-tiny">
+          <svg viewBox="0 0 80 200" preserveAspectRatio="xMidYMax meet">
+            <path class="glow" d="M22 200v-52a18 18 0 0 1 36 0v52z"/>
+            <g class="panel">
+              <path class="d-fill" d="M22 200v-52a18 18 0 0 1 36 0v52z"/>
+              <path class="d-line" d="M22 200v-52a18 18 0 0 1 36 0v52"/>
+              <path class="d-line" d="M29 200v-48a11 11 0 0 1 22 0v48"/>
+              <circle class="d-knob" cx="49" cy="176" r="2.4"/>
+              <path class="d-line" d="M36 172a4 4 0 1 1 8 0 4 4 0 0 1-2 3.4l1.4 6h-6.8l1.4-6a4 4 0 0 1-2-3.4z"/>
+            </g>
+            <path class="d-line d-frame" d="M18 200v-54a22 22 0 0 1 44 0v54"/>
+          </svg>
+        </span>
+
+        <!-- 02 · Die hohe Gotiktür — spitz, schmal, viel zu hoch -->
+        <span class="door door-tall">
+          <svg viewBox="0 0 80 200" preserveAspectRatio="xMidYMax meet">
+            <path class="glow" d="M26 200V52L40 22l14 30v148z"/>
+            <g class="panel">
+              <path class="d-fill" d="M26 200V52L40 22l14 30v148z"/>
+              <path class="d-line" d="M26 200V52L40 22l14 30v148"/>
+              <path class="d-line" d="M33 190V58l7-16 7 16v132z"/>
+              <path class="d-line" d="M33 120h14"/>
+              <circle class="d-knob" cx="48" cy="140" r="2.4"/>
+              <circle class="d-line" cx="40" cy="86" r="5"/>
+            </g>
+            <path class="d-line d-frame" d="M22 200V50L40 14l18 36v150"/>
+          </svg>
+        </span>
+
+        <!-- 03 · Die breite Doppeltür — zwei Flügel, viel zu breit geraten -->
+        <span class="door door-double">
+          <svg viewBox="0 0 80 200" preserveAspectRatio="xMidYMax meet">
+            <path class="glow" d="M12 200v-78a28 28 0 0 1 56 0v78z"/>
+            <g class="panel">
+              <path class="d-fill" d="M12 200v-78a28 28 0 0 1 56 0v78z"/>
+              <path class="d-line" d="M12 200v-78a28 28 0 0 1 56 0v78"/>
+              <path class="d-line" d="M40 96v104"/>
+              <rect class="d-line" x="18" y="130" width="17" height="30" rx="2"/>
+              <rect class="d-line" x="45" y="130" width="17" height="30" rx="2"/>
+              <rect class="d-line" x="18" y="168" width="17" height="24" rx="2"/>
+              <rect class="d-line" x="45" y="168" width="17" height="24" rx="2"/>
+              <circle class="d-knob" cx="35" cy="164" r="2.2"/>
+              <circle class="d-knob" cx="45" cy="164" r="2.2"/>
+            </g>
+            <path class="d-line d-frame" d="M7 200v-80a33 33 0 0 1 66 0v80"/>
+          </svg>
+        </span>
+
+        <!-- 04 · Die schiefe Tür — verzogen, als hätte sie zu viel getrunken -->
+        <span class="door door-crooked">
+          <svg viewBox="0 0 80 200" preserveAspectRatio="xMidYMax meet">
+            <path class="glow" d="M24 200l-2-96 38-14 6 110z"/>
+            <g class="panel">
+              <path class="d-fill" d="M24 200l-2-96 38-14 6 110z"/>
+              <path class="d-line" d="M24 200l-2-96 38-14 6 110"/>
+              <path class="d-line" d="M31 192l-1.6-82 24-9 4.6 91z"/>
+              <circle class="d-knob" cx="54" cy="152" r="2.6"/>
+              <path class="d-line" d="M29 132l26-8" opacity=".5"/>
+            </g>
+            <path class="d-line d-frame" d="M19 200l-2-100 46-17 7 117"/>
+          </svg>
+        </span>
+
+        <!-- 05 · Die Schlüsselloch-Tür — die Tür ist selbst das Schlüsselloch -->
+        <span class="door door-keyhole">
+          <svg viewBox="0 0 80 200" preserveAspectRatio="xMidYMax meet">
+            <path class="glow" d="M40 78a20 20 0 0 1 20 20 20 20 0 0 1-9 16.6L60 200H20l9-85.4A20 20 0 0 1 20 98a20 20 0 0 1 20-20z"/>
+            <g class="panel">
+              <path class="d-fill" d="M40 78a20 20 0 0 1 20 20 20 20 0 0 1-9 16.6L60 200H20l9-85.4A20 20 0 0 1 20 98a20 20 0 0 1 20-20z"/>
+              <path class="d-line" d="M40 78a20 20 0 0 1 20 20 20 20 0 0 1-9 16.6L60 200H20l9-85.4A20 20 0 0 1 20 98a20 20 0 0 1 20-20z"/>
+              <circle class="d-line" cx="40" cy="98" r="12"/>
+              <circle class="d-knob" cx="52" cy="176" r="2.6"/>
+            </g>
+            <path class="d-line d-frame" d="M15 200 L25 119.2 A26 26 0 1 1 55 119.2 L65 200"/>
+          </svg>
+        </span>
+
+      </div>
+      <div class="doors-copy">
+        <div class="beat" data-beat>
+          <span class="beat-num">01</span>
+          <h3>Discovery &amp; Research</h3>
+          <p>Interviews, Daten, Kontext: erst durchs Schlüsselloch schauen, bevor jemand eine Tür aufreißt.</p>
+        </div>
+        <div class="beat" data-beat>
+          <span class="beat-num">02</span>
+          <h3>Konzeption &amp; Strategie</h3>
+          <p>Aus Insights wird eine Landkarte: Priorisierung, Informationsarchitektur und ein Zielbild, das alle teilen.</p>
+        </div>
+        <div class="beat" data-beat>
+          <span class="beat-num">03</span>
+          <h3>Design &amp; Prototyping</h3>
+          <p>Wireframes wachsen zu klickbaren Prototypen — schnell, AI-gestützt und nah an deinen Usern.</p>
+        </div>
+        <div class="beat" data-beat>
+          <span class="beat-num">04</span>
+          <h3>Testing &amp; Iteration</h3>
+          <p>Testen, lernen, verfeinern: lieber dreimal klein validieren als einmal groß scheitern.</p>
+        </div>
+        <div class="beat" data-beat>
+          <span class="beat-num">05</span>
+          <h3>Delivery &amp; Handoff</h3>
+          <p>Saubere Specs, dokumentierte Designs, begleiteter Handoff — dein Team findet ohne mich wieder hinaus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 05 + 06 · Über mich wird von Kontakt überdeckt ══════════
+       Über mich bleibt stehen, Kontakt schiebt sich darüber. -->
+  <div class="stack">
+
+  <section class="section section-alt stack-back" id="ueber" data-chapter="05" data-chapter-name="Wer bist du?">
+    <div class="about">
+      <div class="about-frame reveal">
+        <img src="IMG_3974.jpg" alt="Franziska">
+      </div>
+      <div class="about-text">
+        <p class="eyebrow reveal">Über mich</p>
+        <h2 class="reveal">„Die Frage ist: Bist du<br>überhaupt die richtige Alice?"</h2>
+        <p class="reveal">
+          Ich heiße zwar Franzi und nicht Alice, aber ich kenne die Abkürzungen durch das
+          digitale Wunderland. Seit <strong>über 8 Jahren</strong> helfe ich Unternehmen dabei,
+          aus Pfaden, die immer nur im Kreis führen, eine gerade Linie zu machen. Als UX/UI
+          Design Strategin übersetze ich verwirrende Logiken in Enterprise-Software und
+          Web-Experiences in klare Wege, aus Hamburg oder remote in der DACH-Region.
+        </p>
+        <p class="reveal">
+          Mein Lieblingsmoment: wenn aus einem „Da blickt doch keiner mehr durch" ein
+          „Warum war das nicht schon immer so?" wird.
+        </p>
+        <ul class="chips reveal">
+          <li>B2B SaaS</li>
+          <li>UX Research</li>
+          <li>Interface Design</li>
+          <li>AI-powered</li>
+          <li>Barrierefreiheit</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 06 · Kontakt + Footer ══════════
+       Beide bilden zusammen die vordere Ebene: Sie schiebt sich als ein Stück
+       über „Über mich" und füllt angedockt genau einen Viewport. -->
+  <div class="stack-front">
+
+  <section class="section contact" id="kontakt" data-chapter="06" data-chapter-name="Die Teegesellschaft">
+    <div class="contact-inner reveal">
+      <p class="eyebrow">Kontakt</p>
+      <h2>Platz ist noch frei.<br>Frischer Tee auch.</h2>
+      <p class="section-sub">
+        Erzähl mir von deinem Produkt — und wir finden gemeinsam heraus,
+        wie tief der Kaninchenbau wirklich ist.
+      </p>
+
+      <a class="btn btn-primary btn-big" href="mailto:franzi@studiowonderland.de">
+        franzi@studiowonderland.de
+        <i data-lucide="arrow-right"></i>
+      </a>
+      <ul class="socials">
+        <li><a href="https://www.linkedin.com/" rel="noopener" target="_blank">LinkedIn<i data-lucide="arrow-up-right"></i></a></li>
+        <li><a href="https://www.instagram.com/studiowonderland.de/" rel="noopener" target="_blank">Instagram<i data-lucide="arrow-up-right"></i></a></li>
+        <li><a href="https://dribbble.com/" rel="noopener" target="_blank">Dribbble<i data-lucide="arrow-up-right"></i></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- role, weil der Footer als Teil der Ebene innerhalb von <main> liegt
+       und sonst seine Landmarke für Screenreader verlöre -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-brand">Studio Wonderland <span>· Hamburg &amp; Remote DACH</span></p>
+      <p class="footer-note">© 2026 Studio Wonderland</p>
+    </div>
+  </footer>
+
+  </div><!-- /stack-front -->
+  </div><!-- /stack -->
+</main>
+
+<!-- ══════════ Projekt-Overlay: die aufgedeckte Karte ══════════
+     Eine Instanz, per JS mit den Projektdaten befüllt. -->
+<div class="project-overlay" id="projectOverlay" aria-hidden="true">
+  <div class="project-overlay-backdrop" data-overlay-close></div>
+  <!-- Zielposition der fliegenden Karte; die Karte selbst wird per JS
+       aus dem Deck hierher animiert. -->
+  <div class="project-overlay-stage">
+  <div class="project-overlay-slot" id="ovSlot" aria-hidden="true"></div>
+  <div class="project-overlay-panel" role="dialog" aria-modal="true" aria-labelledby="ovTitle" tabindex="-1">
+    <button class="project-overlay-close" data-overlay-close aria-label="Overlay schließen">
+      <i data-lucide="x"></i>
+    </button>
+    <div class="project-overlay-scroll">
+      <span class="project-overlay-suit" id="ovSuit" aria-hidden="true"></span>
+      <p class="eyebrow" id="ovClient">Client</p>
+      <h3 id="ovTitle">Projekttitel</h3>
+      <ul class="project-overlay-meta">
+        <li><i data-lucide="calendar-clock"></i><span id="ovTimeline">Zeitraum</span></li>
+        <li><i data-lucide="user"></i><span id="ovRole">Rolle</span></li>
+      </ul>
+      <p class="project-overlay-lead" id="ovLead">Lead-Satz.</p>
+      <div class="project-overlay-block">
+        <h4>Die Herausforderung</h4>
+        <p id="ovChallenge">Text.</p>
+      </div>
+      <div class="project-overlay-block">
+        <h4>Der Ansatz</h4>
+        <p id="ovApproach">Text.</p>
+      </div>
+      <blockquote class="project-overlay-quote" id="ovQuote">Zitat.</blockquote>
+      <div class="project-overlay-block">
+        <h4>Ergebnis</h4>
+        <p id="ovResult">Text.</p>
+      </div>
+      <ul class="chips" id="ovTags"></ul>
+    </div>
+  </div>
+  </div>
+</div>
+
+<button class="top-btn" id="topBtn" aria-label="Zurück nach oben">
+  <svg viewBox="0 0 32 38" aria-hidden="true"
+       fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 13.5V3M11 8 16 3 21 8"/>
+    <path d="M9.6 18.4Q16 16.2 22.4 18.4L20.8 31.6Q16 33.2 11.2 31.6Z"/>
+    <path d="M10.8 27.2Q16 28.8 21.2 27.2"/>
+    <path d="M4 30.4Q16 38 28 30.4"/>
+  </svg>
+</button>
+
+<script src="https://unpkg.com/lucide@0.544.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+<script src="script.js?v=23"></script>
+</body>
+</html>

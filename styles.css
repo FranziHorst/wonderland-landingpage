@@ -1,0 +1,842 @@
+/* ============================================================
+   Studio Wonderland — Scrollytelling durch den Kaninchenbau
+   Fonts: Fraunces (Display) · Inter (UI)
+   Icons: Lucide 0.544 — ein Set, einheitliche Strichstärke
+   ============================================================ */
+
+:root {
+  /* Farbe — nahezu schwarz, ein Akzent, sparsam eingesetzt */
+  --bg: #08090d;
+  --bg-deep: #050609;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --ink: #ede9e1;
+  --ink-soft: #8f95a3;
+  --ink-mute: #565b68;
+
+  --accent: #5ad7c3;
+  --accent-ink: #04241f;
+  --lavender: #a394dd;
+  --red: #d4505e;
+
+  --card-cream: #f3f0e7;
+  --card-ink: #1c2030;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, system-ui, sans-serif;
+
+  --radius: 18px;
+  --radius-s: 12px;
+  --maxw: 1140px;
+  --header-h: 70px; /* Höhe der festen Navigation — der Parallax dockt daran an */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  font-size: 87.5%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+}
+a { color: var(--accent); }
+svg { display: block; }
+.lucide { width: 20px; height: 20px; stroke-width: 1.5; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--accent); color: var(--accent-ink);
+  padding: 0.7rem 1.2rem; z-index: 200; border-radius: 0 0 12px 0;
+  font-weight: 500; text-decoration: none; font-size: 0.9rem;
+}
+.skip-link:focus { left: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+
+/* ============================================================
+   Preloader
+   ============================================================ */
+.preloader {
+  position: fixed; inset: 0; z-index: 150;
+  background: var(--bg-deep);
+  display: grid; place-items: center;
+}
+.preloader-inner { text-align: center; }
+.preloader-label {
+  font-family: var(--font-display); font-style: italic; font-weight: 600;
+  font-size: 1.6rem; color: var(--ink-soft); margin: 0 0 1.2rem;
+  letter-spacing: 0.02em;
+}
+.preloader-lottie {
+  width: min(50vw, 220px); margin: 0 auto;
+}
+.preloader-lottie svg { display: block; }
+.preloader-curtain {
+  position: absolute; inset: 0; background: var(--bg);
+  transform: scaleY(0); transform-origin: bottom;
+  transition: transform 0.9s var(--ease);
+}
+.preloader.done .preloader-inner { opacity: 0; transition: opacity 0.35s; }
+.preloader.done .preloader-curtain { transform: scaleY(1); }
+.preloader.hidden { display: none; }
+
+body.loading, body.modal-open { overflow: hidden; }
+
+/* ============================================================
+   Kapitelmarke (vertikal, linker Rand)
+   ============================================================ */
+.chapter-marker {
+  position: fixed; left: 26px; top: 50%; transform: translateY(-50%);
+  z-index: 30; display: flex; align-items: center; gap: 1rem;
+  writing-mode: vertical-rl;
+  pointer-events: none;
+  opacity: 0; transition: opacity 0.6s;
+}
+.chapter-marker.show { opacity: 1; }
+.chapter-num {
+  font-family: var(--font-display); font-size: 0.8rem; color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.chapter-name {
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ============================================================
+   Scroll-Progress: das Kaninchen
+   ============================================================ */
+.rabbit-track {
+  /* Horizontal auf den Hut-Button unten ausgerichtet — das Kaninchen
+     läuft so sichtbar auf ihn zu. */
+  position: fixed; top: 0; right: calc(1.6rem + 13px); bottom: 0;
+  width: 24px; z-index: 30; pointer-events: none;
+  opacity: 0; transition: opacity 0.6s;
+}
+.rabbit-track.show { opacity: 1; }
+.rabbit-line {
+  position: absolute; top: 12vh; bottom: 12vh; left: 50%;
+  width: 1px; background: var(--border);
+}
+.rabbit-fill {
+  position: absolute; inset: 0 0 auto 0; height: 0;
+  background: var(--accent); opacity: 0.5;
+}
+.rabbit-runner {
+  position: absolute; left: 1px; top: 12vh;
+  color: var(--ink-soft); background: var(--bg); padding: 5px 0;
+}
+.rabbit-runner .lucide { width: 21px; height: 21px; }
+
+/* ============================================================
+   Header
+   ============================================================ */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 40;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.site-header.scrolled {
+  background: rgba(8, 9, 13, 0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--border);
+}
+.nav {
+  max-width: var(--maxw); margin: 0 auto;
+  display: flex; align-items: center; gap: 2.5rem;
+  padding: 1.15rem 1.5rem;
+}
+.logo {
+  display: flex; align-items: center; gap: 0.65rem;
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 400;
+  color: var(--ink); text-decoration: none; letter-spacing: -0.01em;
+}
+.logo-mark { width: 25px; height: 25px; color: var(--accent); }
+.nav-links { display: flex; gap: 2rem; list-style: none; margin: 0 0 0 auto; padding: 0; }
+.nav-links a {
+  color: var(--ink-soft); text-decoration: none;
+  font-size: 0.85rem; font-weight: 400; transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-actions { display: flex; align-items: center; gap: 0.7rem; }
+.nav-burger {
+  display: none; place-items: center; width: 36px; height: 36px; border-radius: 999px;
+  background: none; border: 1px solid var(--border); cursor: pointer; color: var(--ink);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  font-family: var(--font-ui); font-weight: 500; font-size: 0.925rem;
+  padding: 0.8rem 1.6rem; border-radius: 999px; text-decoration: none;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s, border-color 0.25s;
+}
+.btn .lucide { width: 16px; height: 16px; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(90, 215, 195, 0.22); }
+.btn-small {
+  font-size: 0.85rem; padding: 0.48rem 1.1rem;
+  color: var(--ink); border: 1px solid var(--border-strong);
+}
+.btn-small:hover { border-color: var(--ink-soft); }
+.btn-big { font-size: 1.02rem; padding: 1rem 2rem; }
+
+/* ============================================================
+   00 · Hero
+   ============================================================ */
+.hero {
+  min-height: 100svh; display: flex; align-items: center; justify-content: center;
+  position: relative; padding: 8rem 1.5rem 7rem; text-align: center;
+  overflow: hidden;
+}
+.hero-veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 42%, rgba(163, 148, 221, 0.10), transparent 65%),
+    radial-gradient(ellipse 40% 30% at 82% 18%, rgba(90, 215, 195, 0.06), transparent 62%);
+}
+/* ---------- Die Teetafel im Hero ----------
+   Geschirr steht auf der Tafel und hebt beim Scrollen ab. */
+.tea-hero {
+  position: absolute; left: 0; right: 0; bottom: 6.5rem;
+  pointer-events: none;
+}
+.tea-svg {
+  width: min(1000px, 94vw); margin: 0 auto;
+  overflow: visible; /* Geschirr darf über die Tafel hinausfliegen */
+}
+
+/* Gleiche Strichsprache wie die Türen */
+.t-line {
+  fill: none; stroke: var(--border-strong); stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.t-solid {
+  fill: #0e111a; stroke: var(--border-strong); stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.t-knob { fill: var(--border-strong); }
+.t-cloth {
+  fill: rgba(255, 255, 255, 0.022);
+  stroke: var(--border-strong); stroke-width: 1.6; stroke-linejoin: round;
+}
+
+.tea-piece {
+  transform-box: fill-box; transform-origin: center;
+  will-change: transform, opacity;
+}
+.hero-inner { max-width: 820px; position: relative; }
+.eyebrow {
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 1.4rem;
+}
+.hero-title { font-size: clamp(2.5rem, 6.4vw, 4.5rem); margin-bottom: 1.4rem; font-weight: 300; }
+.hero-title em { font-style: italic; color: var(--lavender); }
+.hero-sub {
+  color: var(--ink-soft); font-size: 1.05rem; line-height: 1.75;
+  max-width: 540px; margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  margin: 2.6rem 0 0; padding: 0.5rem 1.1rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  color: var(--ink-soft); font-size: 0.82rem;
+}
+.hero-badge .lucide { width: 15px; height: 15px; color: var(--accent); }
+.hero-badge strong { color: var(--ink); font-weight: 500; }
+
+.scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+  text-decoration: none; color: var(--ink-mute);
+}
+.hint-line {
+  width: 1px; height: 46px; background: linear-gradient(to bottom, transparent, var(--border-strong));
+  position: relative; overflow: hidden;
+}
+.hint-line::after {
+  content: ''; position: absolute; inset: 0; background: var(--accent);
+  animation: hint-fall 2.4s var(--ease) infinite;
+}
+@keyframes hint-fall {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+.hint-text { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; }
+
+/* ============================================================
+   Gepinnte Szenen — Grundgerüst
+   ============================================================ */
+.scene { position: relative; }
+.scene-sticky {
+  position: sticky; top: 0; height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; padding: 6rem 1.5rem 3rem;
+}
+
+/* ---------- 01 · Der Fall ---------- */
+.scene-fall { height: 320svh; }
+.scene-fall .scene-sticky { background: var(--bg-deep); }
+.tunnel { position: absolute; inset: 0; display: grid; place-items: center; }
+.tunnel-ring {
+  position: absolute;
+  width: 62vmin; height: 62vmin; border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  will-change: transform, opacity;
+}
+.tunnel-ring:nth-child(3n) { border-color: rgba(163, 148, 221, 0.22); }
+.tunnel-ring:nth-child(5n) { border-color: rgba(90, 215, 195, 0.20); }
+
+.drift { position: absolute; inset: 0; pointer-events: none; }
+.drift-item {
+  position: absolute; top: 50%; left: 50%;
+  color: var(--ink-soft); will-change: transform, opacity;
+}
+.drift-item .lucide { width: 26px; height: 26px; stroke-width: 1.25; }
+
+.scene-copy {
+  position: relative; text-align: center; max-width: 560px;
+  min-height: 6.5rem; display: grid; place-items: center;
+}
+.scene-copy .beat {
+  grid-area: 1 / 1;
+  font-family: var(--font-display); font-weight: 300; font-style: italic;
+  font-size: clamp(1.35rem, 3.4vw, 2.1rem); line-height: 1.35; color: var(--ink);
+  margin: 0; opacity: 0; transform: translateY(14px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.scene-copy .beat.on { opacity: 1; transform: none; }
+
+/* ---------- 03 · Das Kartenspiel ---------- */
+.scene-deck { height: 300svh; }
+.deck-head { text-align: center; margin-bottom: 2.5rem; position: relative; z-index: 3; }
+.deck-head h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+.deck-hint {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  color: var(--ink-mute); font-size: 0.78rem; margin: 0.4rem 0 0;
+}
+.deck-hint .lucide { width: 14px; height: 14px; }
+
+.deck { position: relative; width: 100%; max-width: 900px; height: 380px; perspective: 1800px; }
+.play-card {
+  position: absolute; top: 50%; left: 50%;
+  width: 240px; aspect-ratio: 5 / 7;
+  margin: 0; padding: 0; border: none; background: none;
+  color: inherit; font: inherit; text-align: center; cursor: pointer;
+  transform: translate(-50%, -50%);
+  /* Das Inline-Transform der Scroll-Engine darf den 3D-Kontext der
+     Flip-Karte nicht flachlegen — sonst überdeckt die Rückseite die Vorderseite. */
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.card-inner {
+  position: relative; display: block; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease);
+}
+.play-card:hover .card-inner,
+.play-card:focus-visible .card-inner { transform: rotateY(180deg) scale(1.06); }
+/* Sonst würde die feste z-Reihenfolge des Fächers (Mitte immer vorn) die
+   gerade umgedrehte Rückseite einer äußeren Karte teilweise verdecken. */
+.play-card:hover,
+.play-card:focus-visible { z-index: 20 !important; }
+.card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--radius);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 1.4rem;
+}
+.card-front {
+  background: var(--card-cream); color: var(--card-ink);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+.corner {
+  position: absolute; font-family: var(--font-display); font-weight: 500;
+  font-size: 1rem; line-height: 1.1; display: grid; justify-items: center; gap: 2px;
+}
+.corner .lucide { width: 11px; height: 11px; stroke-width: 1; fill: currentColor; }
+.corner.tl { top: 0.85rem; left: 0.95rem; }
+.corner.br { bottom: 0.85rem; right: 0.95rem; transform: rotate(180deg); }
+.card-suit { margin-bottom: 1rem; color: var(--card-ink); }
+.card-suit .lucide { width: 40px; height: 40px; stroke-width: 1; fill: currentColor; }
+/* Farbe an der Karte selbst, nicht über die Position im Deck — die
+   fliegende Kopie hängt am <body> und wäre dort nicht mehr :first-child. */
+.play-card.suit-red .card-suit,
+.play-card.suit-red .corner,
+.play-card.suit-red .card-title { color: var(--red); }
+.card-title {
+  font-family: var(--font-display); font-size: 1.18rem; font-weight: 500;
+  line-height: 1.25; letter-spacing: -0.01em;
+}
+.card-back {
+  transform: rotateY(180deg);
+  background: #10131c; border: 1px solid var(--border-strong);
+  gap: 0.65rem; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+.card-back strong { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; color: var(--ink); }
+.card-back p { color: var(--ink-soft); font-size: 0.84rem; line-height: 1.6; margin: 0; }
+.card-back em {
+  color: var(--accent); font-style: normal; font-size: 0.68rem;
+  font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+}
+/* Hinweis auf die zweite Ebene: am Desktop bringt schon der Hover die
+   Rückseite, aber ohne Hover (Touch) sieht man nur nach dem ersten Tap,
+   dass ein zweiter Tap zu den vollen Projektdetails führt. */
+.card-more {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  margin-top: 0.3rem; padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  color: var(--accent); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.card-more .lucide { width: 13px; height: 13px; stroke-width: 2; }
+
+/* ---------- Projekt-Overlay: die aufgedeckte Karte ----------
+   Klick öffnet die volle Fallstudie; die Flip-Rückseite bleibt als
+   Hover-Vorschau erhalten. */
+.project-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  padding: 3vh 1.2rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease), visibility 0s linear 0.3s;
+}
+.project-overlay.show {
+  visibility: visible; opacity: 1;
+  transition: opacity 0.3s var(--ease);
+}
+.project-overlay-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(5, 6, 9, 0.82);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+/* Karte links, Panel rechts — zusammen mittig auf der Bühne */
+.project-overlay-stage {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  gap: 2.4rem;
+  width: 100%; max-width: 1180px;
+}
+/* Reserviert nur den Platz — die fliegende Karte wird per JS darüber gelegt */
+.project-overlay-slot {
+  flex: 0 0 auto; width: 220px; aspect-ratio: 5 / 7;
+}
+.project-overlay-panel {
+  position: relative; z-index: 1;
+  flex: 1 1 auto;
+  width: 100%; max-width: 760px; max-height: 94vh;
+  background: #10131c; border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  /* Flex-Spalte, damit der Scroll-Bereich die Resthöhe bekommt — eine
+     Prozenthöhe würde hier nicht auflösen, da die Panelhöhe selbst aus
+     dem Flex-Layout stammt. */
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
+  transform: scale(0.94) translateY(14px);
+  transition: transform 0.35s var(--ease);
+}
+.project-overlay.show .project-overlay-panel { transform: scale(1) translateY(0); }
+
+/* Die geklickte Karte, die aus dem Deck herüberfliegt.
+   Startwerte setzt JS aus der echten Deck-Position (FLIP). */
+.flying-card {
+  position: fixed; z-index: 201; margin: 0; padding: 0;
+  transform-origin: 50% 50%;
+  transition: transform 0.62s var(--ease);
+  pointer-events: none;
+}
+/* Im Overlay zeigt die Karte ihre Vorderseite — die Details stehen im Panel */
+.flying-card .card-inner { transform: none; }
+.project-overlay-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  padding: 2.4rem 2.8rem 2.2rem;
+}
+.project-overlay-close {
+  position: absolute; top: 1.2rem; right: 1.2rem; z-index: 2;
+  display: grid; place-items: center; width: 38px; height: 38px;
+  background: rgba(8, 9, 13, 0.7); border: 1px solid var(--border);
+  border-radius: 999px; color: var(--ink-soft); cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.project-overlay-close .lucide { width: 16px; height: 16px; }
+.project-overlay-close:hover { color: var(--ink); border-color: var(--accent); transform: rotate(90deg); }
+.project-overlay-suit { display: inline-flex; margin-bottom: 0.6rem; color: var(--ink-mute); }
+.project-overlay-suit .lucide { width: 30px; height: 30px; stroke-width: 1; fill: currentColor; }
+.project-overlay-suit.is-red { color: var(--red); }
+.project-overlay-panel h3 {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.2;
+  margin: 0.3rem 0 0.9rem; color: var(--ink);
+}
+.project-overlay-meta {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 1.4rem;
+  padding: 0; margin: 0 0 1.4rem;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  padding-block: 0.75rem;
+}
+.project-overlay-meta li {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.82rem; color: var(--ink-soft);
+}
+.project-overlay-meta .lucide { width: 15px; height: 15px; color: var(--accent); }
+.project-overlay-lead {
+  font-family: var(--font-display); font-style: italic; font-weight: 300;
+  font-size: 1.1rem; line-height: 1.5; color: var(--ink);
+  margin: 0 0 1.4rem;
+}
+.project-overlay-block { margin: 0 0 1.2rem; }
+.project-overlay-block h4 {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 0.45rem;
+}
+.project-overlay-block p { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.6; margin: 0; }
+.project-overlay-quote {
+  margin: 1.3rem 0; padding: 0.2rem 0 0.2rem 1.3rem;
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-display); font-style: italic; font-weight: 300;
+  font-size: 1.05rem; line-height: 1.5; color: var(--ink);
+}
+.project-overlay .chips { margin-top: 0.2rem; }
+
+/* ---------- 04 · Die Halle der Türen ---------- */
+.scene-doors { height: 420svh; }
+.doors-head { text-align: center; margin-bottom: 3rem; }
+.doors-head h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+/* ---------- Die Halle der Türen ----------
+   Fünf verschiedene Türen. Die aktive schwingt am Scharnier auf. */
+.doors {
+  display: flex; align-items: flex-end; justify-content: center;
+  gap: clamp(0.4rem, 2.2vw, 2rem);
+  height: 220px; margin-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.door {
+  display: block; position: relative;
+  width: clamp(52px, 9vw, 88px);
+  /* Jede Tür hat ihre eigene Ruhehöhe — die Halle bekommt Rhythmus */
+  height: var(--h, 80%);
+  transform-origin: bottom center;
+  transform: scale(0.9);
+  opacity: 0.55;
+  transition: height 0.8s var(--ease), transform 0.8s var(--ease), opacity 0.8s;
+}
+.door svg { width: 100%; height: 100%; overflow: visible; }
+
+.door-tiny    { --h: 40%; }
+.door-tall    { --h: 100%; }
+.door-double  { --h: 62%; }
+.door-crooked { --h: 84%; }
+.door-keyhole { --h: 72%; }
+
+/* Die aktive Tür wächst deutlich — und schrumpft wieder, wenn sie dran vorbei ist */
+.door.on { transform: scale(1.16); opacity: 1; }
+.door-tiny.on    { --h: 62%; }
+.door-tall.on    { --h: 118%; }
+.door-double.on  { --h: 86%; }
+.door-crooked.on { --h: 104%; }
+.door-keyhole.on { --h: 96%; }
+
+/* Grundzustand: nur zarte Kontur */
+.d-line { fill: none; stroke: var(--border-strong); stroke-width: 1.6; stroke-linejoin: round; transition: stroke 0.6s; }
+.d-frame { stroke-width: 2; }
+.d-fill { fill: #0e111a; transition: fill 0.6s; }
+.d-knob { fill: var(--border-strong); transition: fill 0.6s; }
+.glow { fill: var(--accent); opacity: 0; transition: opacity 0.7s; }
+
+.door.on .d-line { stroke: var(--accent); }
+.door.on .d-frame { stroke: var(--accent); }
+.door.on .d-knob { fill: var(--accent); }
+.door.on .glow { opacity: 0.13; }
+
+.doors-copy { position: relative; max-width: 520px; width: 100%; min-height: 10rem; display: grid; }
+.doors-copy .beat {
+  grid-area: 1 / 1; text-align: center;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.doors-copy .beat.on { opacity: 1; transform: none; }
+.beat-num {
+  display: block; font-family: var(--font-display); font-size: 0.8rem;
+  color: var(--accent); margin-bottom: 0.6rem; letter-spacing: 0.1em;
+}
+.doors-copy h3 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 0.5rem; }
+.doors-copy p { color: var(--ink-soft); margin: 0; font-size: 0.95rem; }
+
+/* ============================================================
+   Statische Sektionen
+   ============================================================ */
+.section { padding: 8rem 1.5rem; max-width: var(--maxw); margin: 0 auto; }
+.section-alt {
+  max-width: none; border-block: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.012);
+}
+.section-alt > * { max-width: var(--maxw); margin-inline: auto; }
+.section-head { max-width: 620px; margin: 0 auto 4rem; text-align: center; }
+.section-head h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); }
+.section-sub { color: var(--ink-soft); margin: 0.9rem 0 0; }
+.section-sub + .section-sub { margin-top: 0.9rem; }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Leistungen ----------
+   Eine ruhige Nische statt einer Kachel: oben ein flacher Bogen,
+   für alle sechs gleich. Farbe trägt nur das Icon. */
+.cards-grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.service-card {
+  --c: var(--accent);
+  position: relative;
+  background:
+    radial-gradient(130% 70% at 50% 0%, color-mix(in srgb, var(--c) 7%, transparent), transparent 58%),
+    var(--surface);
+  border: 1px solid var(--border);
+  /* Diagonale Form: oben links / unten rechts knapp,
+     oben rechts / unten links gerundet */
+  border-radius: 10px 40px 10px 40px;
+  padding: 2.1rem 1.8rem;
+  text-align: center;
+  transition: border-color 0.35s, transform 0.35s var(--ease), background 0.35s;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--c) 40%, var(--border));
+}
+.service-num {
+  display: block;
+  font-family: var(--font-display); font-size: 0.72rem; color: var(--ink-mute);
+  margin-bottom: 0.9rem; letter-spacing: 0.1em;
+}
+.service-icon {
+  display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 1.1rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  color: var(--c);
+  transition: background 0.35s;
+}
+.service-card:hover .service-icon { background: color-mix(in srgb, var(--c) 10%, transparent); }
+.service-card h3 { font-size: 1.2rem; margin-bottom: 0.45rem; }
+.service-card p {
+  color: var(--ink-soft); margin: 0 auto; font-size: 0.88rem; line-height: 1.65;
+  max-width: 34ch;
+}
+
+/* Über mich */
+.about { display: grid; grid-template-columns: 320px 1fr; gap: 4.5rem; align-items: center; }
+.about-frame {
+  aspect-ratio: 4 / 5; border-radius: var(--radius); border: 1px solid var(--border-strong);
+  background: var(--surface);
+  overflow: hidden;
+}
+.about-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-text h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+.about-text p { color: var(--ink-soft); max-width: 54ch; }
+.about-text strong { color: var(--ink); font-weight: 500; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 1.6rem 0 0; }
+.chips li {
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.35rem 0.95rem; font-size: 0.78rem; color: var(--ink-soft);
+  transition: border-color 0.25s, color 0.25s;
+}
+.chips li:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ------------------------------------------------------------
+   Parallax: Kontakt schiebt sich über „Über mich"
+   ------------------------------------------------------------ */
+.stack { position: relative; }
+
+/* Bleibt stehen und tritt dabei leicht in die Tiefe zurück.
+   Volle Viewport-Höhe, damit beim Anpinnen keine Lücke entsteht. */
+.stack-back {
+  position: sticky; top: var(--header-h); z-index: 0;
+  min-height: calc(100svh - var(--header-h));
+  display: grid; align-content: center;
+  transform: scale(var(--back-scale, 1));
+  transform-origin: 50% 42%;
+  opacity: var(--back-fade, 1);
+  will-change: transform, opacity;
+  /* Die obere Trennlinie von .section-alt würde beim Schrumpfen (transform: scale)
+     vom Navigations-Rand wegwandern und eine Lücke aufreißen — hier entfernt,
+     damit die Section beim Andocken frei kleiner werden kann. */
+  border-top: none;
+}
+
+/* Schiebt sich als eigene Ebene darüber und deckt am Ende voll ab.
+   Volle Viewport-Höhe, sonst bleibt oben ein Rest von „Über mich" stehen.
+   Die Rundung läuft zum Schluss auf 0 aus, damit keine Ecken-Lücken bleiben. */
+.stack-front {
+  position: relative; z-index: 1;
+  min-height: calc(100svh - var(--header-h));
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  border-radius: var(--front-radius, 30px) var(--front-radius, 30px) 0 0;
+  box-shadow: 0 -34px 80px rgba(0, 0, 0, 0.6);
+}
+/* Kontakt und Footer werden als eine Gruppe mittig gesetzt — so bleibt der
+   Abstand zwischen Social-Links und Footer-Linie knapp statt auseinandergezogen */
+.stack-front .contact { max-width: none; padding-block: 0; }
+.stack-front .site-footer { padding-block: 2.6rem 0; margin-top: 2.4rem; }
+.contact-inner { max-width: var(--maxw); margin-inline: auto; }
+
+/* Kontakt */
+.contact { text-align: center; }
+.contact h2 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
+.contact .section-sub { max-width: 460px; margin-inline: auto; }
+.contact .btn-big { margin-top: 2.2rem; }
+.socials { list-style: none; display: flex; gap: 1.6rem; justify-content: center; padding: 0; margin: 2.4rem 0 0; }
+.socials a {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  color: var(--ink-soft); text-decoration: none; font-size: 0.85rem; transition: color 0.25s;
+}
+.socials .lucide { width: 13px; height: 13px; color: var(--ink-mute); transition: color 0.25s, transform 0.25s; }
+.socials a:hover { color: var(--ink); }
+.socials a:hover .lucide { color: var(--accent); transform: translate(1px, -1px); }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); padding: 3rem 1.5rem 6.5rem; }
+.footer-inner { max-width: var(--maxw); margin: 0 auto; text-align: center; display: grid; gap: 1.2rem; }
+.footer-brand { font-family: var(--font-display); font-size: 1rem; margin: 0; }
+.footer-brand span { color: var(--ink-mute); font-family: var(--font-ui); font-size: 0.82rem; }
+.footer-links { list-style: none; display: flex; gap: 1.8rem; justify-content: center; padding: 0; margin: 0; flex-wrap: wrap; }
+.footer-links a { color: var(--ink-soft); text-decoration: none; font-size: 0.82rem; transition: color 0.25s; }
+.footer-links a:hover { color: var(--ink); }
+.footer-note { color: var(--ink-mute); font-size: 0.78rem; margin: 0; }
+
+/* Back to top: Zylinder mit Pfeil nach oben, unten rechts */
+.top-btn {
+  position: fixed; bottom: 1.6rem; right: 1.6rem;
+  display: grid; place-items: center;
+  width: 50px; height: 50px; padding: 0;
+  transform: translateY(90px);
+  background: rgba(8, 9, 13, 0.8); backdrop-filter: blur(10px);
+  border: 1px solid var(--border); border-radius: 999px;
+  cursor: pointer; color: var(--accent); opacity: 0; z-index: 45;
+  transition: transform 0.4s var(--ease), opacity 0.4s, border-color 0.25s;
+}
+.top-btn svg { width: 27px; height: 32px; }
+.top-btn.show { transform: translateY(0); opacity: 1; }
+.top-btn:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1100px) {
+  .chapter-marker { left: 14px; }
+}
+
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; gap: 3rem; }
+  .about-frame { max-width: 250px; margin: 0 auto; }
+  .deck { height: 340px; }
+  .play-card { width: 190px; }
+}
+
+@media (max-width: 820px) {
+  .chapter-marker, .rabbit-track { display: none; }
+  .nav { gap: 1rem; }
+  .nav-links {
+    position: fixed; inset: 0; z-index: -1;
+    flex-direction: column; align-items: center; justify-content: center; gap: 2.2rem;
+    background: rgba(8, 9, 13, 0.97); backdrop-filter: blur(14px);
+    opacity: 0; pointer-events: none; transition: opacity 0.35s;
+  }
+  .nav-links a { font-size: 1.5rem; font-family: var(--font-display); color: var(--ink); }
+  .site-header.menu-open .nav-links { opacity: 1; pointer-events: auto; z-index: 41; }
+  .nav-burger { display: grid; z-index: 42; }
+  .nav-actions { margin-left: auto; }
+  .btn-small { display: none; }
+  .logo { white-space: nowrap; font-size: 1rem; }
+  .logo-mark { width: 22px; height: 22px; }
+  /* Platz für die Tafel reservieren, damit sie nichts überlagert */
+  .hero { padding-bottom: 13rem; }
+  .tea-hero { bottom: 5rem; }
+}
+
+/* Unter ~1050px passen Karte + breites Panel nicht mehr nebeneinander,
+   ohne das Panel unangenehm zu quetschen — Karte fliegt stattdessen nach
+   oben und schrumpft dort zur kompakten Kopfkarte über dem Text. */
+@media (max-width: 1050px) {
+  .project-overlay-stage {
+    flex-direction: column; gap: 1rem;
+    max-width: 520px; max-height: 90vh;
+  }
+  .project-overlay-slot { width: 96px; }
+  .project-overlay-panel { flex: 1 1 auto; min-height: 0; max-height: none; }
+  .project-overlay-scroll { padding: 2.2rem 1.5rem 2rem; }
+  .project-overlay-close { top: 0.7rem; right: 0.7rem; }
+}
+
+@media (max-width: 520px) {
+  .hero-title { font-size: 2.05rem; }
+  .hero-sub { font-size: 0.95rem; }
+  .eyebrow { font-size: 0.65rem; letter-spacing: 0.14em; }
+  .section { padding: 5.5rem 1.5rem; }
+  .scene-fall, .scene-deck { height: 260svh; }
+  .scene-doors { height: 380svh; }
+  .doors { height: 140px; }
+  /* Vertikaler Kartenstapel (siehe drawDeck() in script.js) statt
+     horizontalem Fächer — braucht mehr Höhe, dafür dürfen die Karten
+     selbst größer sein, ohne sich gegenseitig die Titel zu verdecken.
+     Der gepinnte Bereich ist auf eine Viewport-Höhe begrenzt
+     (overflow: hidden), also wird der Kopfbereich kompakter gemacht. */
+  .scene-deck .scene-sticky { padding: 3.4rem 1.2rem 1rem; }
+  .deck-head { margin-bottom: 0.6rem; }
+  .deck-head .eyebrow { margin-bottom: 0.5rem; }
+  .deck-head h2 { font-size: 1.35rem; }
+  .deck-hint { margin-top: 0.15rem; }
+  .deck { height: 540px; }
+  .play-card { width: 172px; }
+  .card-title { font-size: 0.86rem; }
+  .card-face { padding: 1.05rem 0.85rem; }
+  .card-suit { margin-bottom: 0.6rem; }
+  .card-suit .lucide { width: 32px; height: 32px; }
+  .card-back p { font-size: 0.78rem; }
+  .card-back strong { font-size: 1rem; }
+  .project-overlay-slot { width: 84px; }
+}
+
+/* ============================================================
+   Reduced Motion — Szenen werden zu ruhigen Abschnitten
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .scene, .scene-fall, .scene-deck, .scene-doors { height: auto; }
+  .scene-sticky { position: static; height: auto; padding: 5rem 1.5rem; }
+  .tunnel, .drift { display: none; }
+  .tea-piece { transform: none !important; opacity: 1 !important; }
+  .tea-table-g { opacity: 1 !important; }
+  .scene-copy { min-height: 0; display: block; }
+  .scene-copy .beat { opacity: 1; transform: none; margin-bottom: 1.2rem; }
+  .doors-copy { min-height: 0; display: block; }
+  .doors-copy .beat { opacity: 1; transform: none; margin-bottom: 2.2rem; }
+  .doors { display: none; }
+  .deck { height: auto; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; perspective: none; }
+  .play-card { position: static; transform: none !important; width: 240px; }
+}
