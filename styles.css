@@ -81,7 +81,7 @@ svg { display: block; }
 .preloader-inner { text-align: center; }
 .preloader-label {
   font-family: var(--font-display); font-style: italic; font-weight: 600;
-  font-size: 1.6rem; color: var(--ink-soft); margin: 0 0 1.2rem;
+  font-size: 1.6rem; color: var(--ink); margin: 0 0 1.2rem;
   letter-spacing: 0.02em;
 }
 .preloader-lottie {
