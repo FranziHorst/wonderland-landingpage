@@ -680,15 +680,12 @@ body.loading, body.modal-open { overflow: hidden; }
    Parallax: Kontakt schiebt sich über „Über mich"
    ------------------------------------------------------------ */
 .stack { position: relative; }
-/* Gleiches Muster wie .scene + .scene-sticky: Der Wrapper ist deutlich
-   höher als die gepinnte Section selbst — die Extra-Höhe ist reine
-   Scrollstrecke, die "Über mich" länger angepinnt und lesbar hält,
-   bevor Kontakt sich davorschiebt. Ohne diesen Puffer dauerte die
-   Anpinn-Phase kaum eine halbe Viewport-Höhe. */
-.stack-back-wrap {
-  position: relative;
-  height: calc(var(--stack-h, 100svh) + 130vh);
-}
+/* Zusätzlicher Scrollweg, während "Über mich" angepinnt sichtbar bleibt,
+   bevor Kontakt sich darüberschiebt. Liegt bewusst als Geschwister
+   INNERHALB von .stack: ein eigener Wrapper um .stack-back würde dessen
+   Sticky-Bezugsrahmen verkleinern — die Section würde dann wegscrollen,
+   statt stehen zu bleiben, und der Überschiebe-Effekt wäre weg. */
+.stack-gap { height: 80vh; }
 
 /* Bleibt stehen und tritt dabei leicht in die Tiefe zurück.
    Volle Viewport-Höhe, damit beim Anpinnen keine Lücke entsteht. */
