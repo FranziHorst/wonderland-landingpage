@@ -149,26 +149,12 @@ function drawDeck(p) {
   const eased = 1 - Math.pow(1 - spread, 3);
 
   if (window.innerWidth <= 520) {
-    // Schmale Screens: horizontal fächern lässt Titel unter der jeweils
-    // vorderen Karte verschwinden. Stattdessen ein vertikaler Stapel,
-    // "hingeworfen" in verschiedene Richtungen — Titel bleiben frei.
-    const rotBase = [-6, 4, -3];
-    const xBase = [-10, 8, -6];
-    const yStep = 178;
-    // Verschiebt den ganzen Stapel nach unten, damit die oberste Karte
-    // nicht unter Überschrift/Hinweistext kriecht (die liegen davor,
-    // weil deck-head außerhalb des Karten-Stacking-Contexts sitzt)
-    const yShift = 30;
-    playCards.forEach((card, i) => {
-      const j = Number(card.style.getPropertyValue('--j'));
-      const y = j * yStep * eased + yShift * eased;
-      const rise = (1 - eased) * 40;
-      const rot = rotBase[i] * eased;
-      const x = xBase[i] * eased;
-      card.style.transform =
-        `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${(y + rise).toFixed(1)}px)) rotate(${rot.toFixed(2)}deg)`;
-      card.style.zIndex = String(10 - Math.abs(j));
-    });
+    // Schmale Screens: die angepinnte, auf eine Viewport-Höhe geklemmte
+    // Ansicht hängt zu sehr von Safaris variabler Toolbar-Höhe ab (dort
+    // wurde zeitweise die unterste Karte abgeschnitten). Statt Karten an
+    // die verfügbare Höhe anzupassen, geben wir das Pinning hier auf —
+    // die Karten laufen als normaler Block im Fluss durch (siehe CSS
+    // @media max-width:520px), Positionierung/Rotation kommt von dort.
     return;
   }
 

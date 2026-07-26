@@ -792,27 +792,37 @@ body.loading, body.modal-open { overflow: hidden; }
   .hero-sub { font-size: 0.95rem; }
   .eyebrow { font-size: 0.65rem; letter-spacing: 0.14em; }
   .section { padding: 5.5rem 1.5rem; }
-  .scene-fall, .scene-deck { height: 260svh; }
+  .scene-fall { height: 260svh; }
   .scene-doors { height: 380svh; }
   .doors { height: 140px; }
-  /* Vertikaler Kartenstapel (siehe drawDeck() in script.js) statt
-     horizontalem Fächer — braucht mehr Höhe, dafür dürfen die Karten
-     selbst größer sein, ohne sich gegenseitig die Titel zu verdecken.
-     Der gepinnte Bereich ist auf eine Viewport-Höhe begrenzt
-     (overflow: hidden), also wird der Kopfbereich kompakter gemacht. */
-  .scene-deck .scene-sticky { padding: 3.4rem 1.2rem 1rem; }
-  .deck-head { margin-bottom: 0.6rem; }
-  .deck-head .eyebrow { margin-bottom: 0.5rem; }
-  .deck-head h2 { font-size: 1.35rem; }
-  .deck-hint { margin-top: 0.15rem; }
-  .deck { height: 540px; }
-  .play-card { width: 172px; }
-  .card-title { font-size: 0.86rem; }
-  .card-face { padding: 1.05rem 0.85rem; }
-  .card-suit { margin-bottom: 0.6rem; }
-  .card-suit .lucide { width: 32px; height: 32px; }
-  .card-back p { font-size: 0.78rem; }
-  .card-back strong { font-size: 1rem; }
+  /* Das Anpinnen auf eine Viewport-Höhe (overflow: hidden) hing zu sehr
+     von Safaris variabler Toolbar-Höhe ab — schnitt auf echten iPhones
+     zeitweise die unterste Karte ab. Läuft hier stattdessen als normaler
+     Block im Fluss durch: kein Höhenlimit mehr, Karten in voller Größe,
+     vertikal gestapelt und leicht "hingeworfen" in verschiedene Richtungen. */
+  .scene-deck { height: auto; }
+  .scene-deck .scene-sticky {
+    position: static; height: auto; overflow: visible;
+    padding: 4rem 1.5rem 3rem;
+  }
+  .deck {
+    height: auto; display: flex; flex-direction: column; align-items: center;
+  }
+  .play-card { position: static; transform: none !important; width: 220px; }
+  .play-card:nth-child(1) { rotate: -6deg; }
+  /* Negativer Abstand statt gap — die Karten überlappen sich wie im
+     ursprünglichen Fächer, aber nur im Rand-/Eckenbereich: Der Versatz
+     bleibt unter der Höhe, ab der die Titelzeile beginnt (siehe
+     .card-title weiter unten), sonst würde sich das Problem wiederholen,
+     wegen dem der Stapel überhaupt vertikal wurde. */
+  .play-card:nth-child(2) { rotate: 4deg; margin-top: -5.5rem; }
+  .play-card:nth-child(3) { rotate: -3deg; margin-top: -5.5rem; }
+  .card-title { font-size: 1.05rem; }
+  .card-face { padding: 1.3rem 1rem; }
+  .card-suit { margin-bottom: 0.8rem; }
+  .card-suit .lucide { width: 38px; height: 38px; }
+  .card-back p { font-size: 0.88rem; }
+  .card-back strong { font-size: 1.1rem; }
   .project-overlay-slot { width: 84px; }
 }
 
