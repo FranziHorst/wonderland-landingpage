@@ -223,6 +223,12 @@ body.loading, body.modal-open { overflow: hidden; }
   width: min(1000px, 94vw); margin: 0 auto;
   overflow: visible; /* Geschirr darf über die Tafel hinausfliegen */
 }
+/* Ab hier übernimmt fitTeaTable() (script.js) den viewBox 1:1 zur
+   tatsächlichen Fensterbreite — das Tuch reicht bis zum Bildschirmrand,
+   ohne die Icons zu verzerren oder zu verschieben. */
+@media (min-width: 900px) {
+  .tea-svg { width: 100%; }
+}
 
 /* Gleiche Strichsprache wie die Türen */
 .t-line {

@@ -108,11 +108,22 @@ document.fonts?.ready?.then(syncStackHeight);
 function fitTeaTable() {
   if (!teaSvg) return;
   const w = window.innerWidth;
+  if (w >= 900) {
+    // 1:1 zur Fensterbreite (wie vorher fest bei 1000px) — Icons bleiben
+    // dadurch exakt gleich groß, nur Tuch/Kante reichen weiter raus.
+    // Mitte liegt auf der echten Icon-Gruppenmitte (x=550, Icons bei
+    // 245–855), nicht auf der alten, leicht versetzten Tuch-Mitte
+    // (x=500) — sonst wirken die Icons nicht zentriert. Tuch-Pfad
+    // deckt von dort aus ±1210 ab, das ist die sichere Grenze.
+    const center = 550;
+    const half = Math.min(w, 2420) / 2;
+    teaSvg.setAttribute('viewBox', `${(center - half).toFixed(1)} 0 ${(half * 2).toFixed(1)} 300`);
+    return;
+  }
   // Ausschnitt-Grenzen liegen bewusst in den Lücken zwischen den Icons
   // (Icons stehen bei x=245..785, je 70 breit) — sonst wird eins mitten
   // durchgeschnitten statt sauber am Rand zu enden.
-  const box = w >= 900 ? '0 0 1000 300'
-            : w >= 620 ? '220 0 660 300'   // alle 7 Icons, mittig gerahmt
+  const box = w >= 620 ? '220 0 660 300'   // alle 7 Icons, mittig gerahmt
             : '325 0 360 300';             // Icons 2–5, sauber beschnitten
   teaSvg.setAttribute('viewBox', box);
 }

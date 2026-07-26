@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <!-- ?v= bei jeder Änderung an CSS/JS hochzählen — der lokale Server
        sendet keine Cache-Header, sonst lädt der Browser die alte Datei -->
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=33">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫖</text></svg>">
   <noscript><style>#preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -30,7 +30,7 @@
 <!-- ══════════ Fixe Rahmen-Elemente ══════════ -->
 <div class="chapter-marker" aria-hidden="true">
   <span class="chapter-num" id="chapterNum">00</span>
-  <span class="chapter-name" id="chapterName">Der Eingang</span>
+  <span class="chapter-name" id="chapterName">Tritt ein</span>
 </div>
 
 <div class="rabbit-track" aria-hidden="true">
@@ -67,7 +67,7 @@
 <main id="main">
 
   <!-- ══════════ 00 · Hero ══════════ -->
-  <section class="hero" id="top" data-chapter="00" data-chapter-name="Der Eingang">
+  <section class="hero" id="top" data-chapter="00" data-chapter-name="Tritt ein">
     <div class="hero-veil" aria-hidden="true"></div>
 
     <!-- Die lange Tafel: gedeckt mit Kannen, Tassen und Keksen.
@@ -76,7 +76,11 @@
       <svg class="tea-svg" viewBox="0 0 1100 300" preserveAspectRatio="xMidYMax meet">
 
         <!-- Tea Party Icons - 20px Abstand zwischen Icons -->
-        <image href="1.svg" x="245" y="166" width="70" height="70" class="tea-piece"/>
+        <!-- Spiegelung liegt auf dem Bild selbst, nicht auf .tea-piece —
+             der Scroll-Wegflug-Effekt setzt style.transform auf .tea-piece
+             und würde ein Transform-Attribut auf demselben Element sonst
+             überschreiben. -->
+        <g class="tea-piece"><image href="1.svg" x="245" y="166" width="70" height="70" transform="translate(560,0) scale(-1,1)"/></g>
         <image href="2.svg" x="335" y="166" width="70" height="70" class="tea-piece"/>
         <image href="3.svg" x="425" y="166" width="70" height="70" class="tea-piece"/>
         <image href="4.svg" x="515" y="166" width="70" height="70" class="tea-piece"/>
@@ -86,8 +90,11 @@
 
         <!-- Die Tafel selbst: nur Tischkante und Tuch, ohne Beine -->
         <g class="tea-table-g">
-          <path class="t-cloth" d="M40 236v28q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0V236z"/>
-          <path class="t-line" d="M28 236h944"/>
+          <!-- Auf Desktop bis zum Bildschirmrand verlängert (fitTeaTable()
+               weitet den viewBox entsprechend) — Icons bleiben unverändert,
+               nur Tuch und Kante reichen jetzt weiter nach links/rechts. -->
+          <path class="t-cloth" d="M-760 236v28q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0q20 15 40 0V236z"/>
+          <path class="t-line" d="M-772 236h2544"/>
         </g>
       </svg>
     </div>
@@ -133,7 +140,7 @@
   </section>
 
   <!-- ══════════ 02 · Leistungen ══════════ -->
-  <section class="section" id="leistungen" data-chapter="02" data-chapter-name="Die Tafel">
+  <section class="section" id="leistungen" data-chapter="02" data-chapter-name="Die Teeparty">
     <header class="section-head reveal">
       <p class="eyebrow">Leistungen</p>
       <h2>Alle an einem Tisch für dein Produkt</h2>
@@ -365,7 +372,7 @@
        Über mich bleibt stehen, Kontakt schiebt sich darüber. -->
   <div class="stack">
 
-  <section class="section section-alt stack-back" id="ueber" data-chapter="05" data-chapter-name="Wer bist du?">
+  <section class="section section-alt stack-back" id="ueber" data-chapter="05" data-chapter-name="Wer bin ich?">
     <div class="about">
       <div class="about-frame reveal">
         <img src="IMG_3974.jpg" alt="Franziska">
@@ -400,7 +407,7 @@
        über „Über mich" und füllt angedockt genau einen Viewport. -->
   <div class="stack-front">
 
-  <section class="section contact" id="kontakt" data-chapter="06" data-chapter-name="Die Teegesellschaft">
+  <section class="section contact" id="kontakt" data-chapter="06" data-chapter-name="Der Tee ist serviert">
     <div class="contact-inner reveal">
       <p class="eyebrow">Kontakt</p>
       <h2>Nimm Platz am Tisch.<br>Der Tee ist serviert.</h2>
@@ -487,6 +494,6 @@
 
 <script src="https://unpkg.com/lucide@0.544.0/dist/umd/lucide.min.js"></script>
 <script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
-<script src="script.js?v=28"></script>
+<script src="script.js?v=30"></script>
 </body>
 </html>
