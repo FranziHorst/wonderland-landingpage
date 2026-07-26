@@ -203,7 +203,7 @@ body.loading, body.modal-open { overflow: hidden; }
    00 · Hero
    ============================================================ */
 .hero {
-  min-height: 100svh; display: flex; align-items: center; justify-content: center;
+  min-height: 100dvh; display: flex; align-items: center; justify-content: center;
   position: relative; padding: 8rem 1.5rem 7rem; text-align: center;
   overflow: hidden;
 }
@@ -293,7 +293,10 @@ body.loading, body.modal-open { overflow: hidden; }
    ============================================================ */
 .scene { position: relative; }
 .scene-sticky {
-  position: sticky; top: 0; height: 100svh;
+  /* dvh statt svh: svh ist die Höhe MIT Browserleiste — blendet sie sich
+     beim Scrollen aus, bliebe unten ein Streifen der nächsten Sektion
+     sichtbar. dvh folgt dem tatsächlichen Zustand. */
+  position: sticky; top: 0; height: 100dvh;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   overflow: hidden; padding: 6rem 1.5rem 3rem;
 }
@@ -425,9 +428,9 @@ body.loading, body.modal-open { overflow: hidden; }
   position: fixed; inset: 0; z-index: 200;
   /* iOS Safari berechnet "inset:0" bei fixed-Elementen sonst gegen den
      vollen Layout-Viewport statt den sichtbaren Bereich — die Toolbar
-     überlagert dann den unteren Rand. Explizite Höhe erzwingt den
-     tatsächlich sichtbaren (kleinsten) Viewport. */
-  height: 100svh;
+     überlagert dann den unteren Rand. dvh erzwingt den tatsächlich
+     sichtbaren Bereich, egal ob die Leiste gerade ein- oder ausgeblendet ist. */
+  height: 100dvh;
   display: grid; place-items: center;
   padding: 3vh 1.2rem;
   visibility: hidden;
@@ -697,11 +700,11 @@ body.loading, body.modal-open { overflow: hidden; }
      so weit hoch, bis ihr UNTERES Ende am Bildschirmrand steht, und
      bleibt erst dort stehen. Sonst bliebe das Ende dauerhaft unter der
      Falte verborgen, während Kontakt schon darüberschiebt. */
-  top: min(var(--header-h), calc(100svh - var(--stack-h, 100svh)));
+  top: min(var(--header-h), calc(100dvh - var(--stack-h, 100dvh)));
   /* Von JS auf die tatsächlich größere Höhe von .stack-back/.stack-front
      synchronisiert (syncStackHeight()) — sonst deckt die kürzere Ebene
      die längere beim Andocken nicht vollständig ab. */
-  min-height: var(--stack-h, calc(100svh - var(--header-h)));
+  min-height: var(--stack-h, calc(100dvh - var(--header-h)));
   display: grid; align-content: center;
   transform: scale(var(--back-scale, 1));
   transform-origin: 50% 42%;
@@ -721,7 +724,7 @@ body.loading, body.modal-open { overflow: hidden; }
    Die Rundung läuft zum Schluss auf 0 aus, damit keine Ecken-Lücken bleiben. */
 .stack-front {
   position: relative; z-index: 1;
-  min-height: calc(100svh - var(--header-h));
+  min-height: calc(100dvh - var(--header-h));
   display: flex; flex-direction: column;
   background: var(--bg);
   border-top: 1px solid var(--border);
