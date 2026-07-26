@@ -690,7 +690,14 @@ body.loading, body.modal-open { overflow: hidden; }
 /* Bleibt stehen und tritt dabei leicht in die Tiefe zurück.
    Volle Viewport-Höhe, damit beim Anpinnen keine Lücke entsteht. */
 .stack-back {
-  position: sticky; top: var(--header-h); z-index: 0;
+  position: sticky; z-index: 0;
+  /* Passt die Section unter den Header, wird oben angepinnt. Ist sie
+     höher als der sichtbare Bereich (langer Text auf kleinen Screens),
+     ergibt der zweite Wert einen negativen Offset: Sie scrollt dann erst
+     so weit hoch, bis ihr UNTERES Ende am Bildschirmrand steht, und
+     bleibt erst dort stehen. Sonst bliebe das Ende dauerhaft unter der
+     Falte verborgen, während Kontakt schon darüberschiebt. */
+  top: min(var(--header-h), calc(100svh - var(--stack-h, 100svh)));
   /* Von JS auf die tatsächlich größere Höhe von .stack-back/.stack-front
      synchronisiert (syncStackHeight()) — sonst deckt die kürzere Ebene
      die längere beim Andocken nicht vollständig ab. */
