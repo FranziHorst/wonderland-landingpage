@@ -353,11 +353,13 @@ body.loading, body.modal-open { overflow: hidden; }
   transition: transform 0.7s var(--ease);
 }
 .play-card:hover .card-inner,
-.play-card:focus-visible .card-inner { transform: rotateY(180deg) scale(1.06); }
+.play-card:focus-visible .card-inner,
+.play-card.is-flipped .card-inner { transform: rotateY(180deg) scale(1.06); }
 /* Sonst würde die feste z-Reihenfolge des Fächers (Mitte immer vorn) die
    gerade umgedrehte Rückseite einer äußeren Karte teilweise verdecken. */
 .play-card:hover,
-.play-card:focus-visible { z-index: 20 !important; }
+.play-card:focus-visible,
+.play-card.is-flipped { z-index: 20 !important; }
 .card-face {
   position: absolute; inset: 0;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
@@ -677,7 +679,10 @@ body.loading, body.modal-open { overflow: hidden; }
    Volle Viewport-Höhe, damit beim Anpinnen keine Lücke entsteht. */
 .stack-back {
   position: sticky; top: var(--header-h); z-index: 0;
-  min-height: calc(100svh - var(--header-h));
+  /* Von JS auf die tatsächlich größere Höhe von .stack-back/.stack-front
+     synchronisiert (syncStackHeight()) — sonst deckt die kürzere Ebene
+     die längere beim Andocken nicht vollständig ab. */
+  min-height: var(--stack-h, calc(100svh - var(--header-h)));
   display: grid; align-content: center;
   transform: scale(var(--back-scale, 1));
   transform-origin: 50% 42%;
@@ -694,7 +699,7 @@ body.loading, body.modal-open { overflow: hidden; }
    Die Rundung läuft zum Schluss auf 0 aus, damit keine Ecken-Lücken bleiben. */
 .stack-front {
   position: relative; z-index: 1;
-  min-height: calc(100svh - var(--header-h));
+  min-height: var(--stack-h, calc(100svh - var(--header-h)));
   display: flex; flex-direction: column; justify-content: center;
   background: var(--bg);
   border-top: 1px solid var(--border);

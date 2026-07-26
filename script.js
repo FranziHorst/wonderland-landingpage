@@ -83,6 +83,26 @@ function syncHeaderHeight() {
 syncHeaderHeight();
 window.addEventListener('resize', syncHeaderHeight);
 
+/** "Über mich" und "Kontakt" nutzten beide dieselbe angenommene
+    Mindesthöhe (100svh - Header) — sobald der Inhalt einer Seite (z. B.
+    das lange About-Foto+Text) darüber hinauswächst, deckt die andere,
+    kürzer gebliebene Ebene sie beim Andocken nicht mehr vollständig ab.
+    Beide auf die tatsächlich größere der beiden Höhen zwingen. */
+function syncStackHeight() {
+  if (!stackBack || !stackFront) return;
+  document.documentElement.style.removeProperty('--stack-h');
+  // offsetHeight statt getBoundingClientRect(): .stack-back läuft während
+  // des Andockens durch eine scale()-Transform, die die Rect-Maße verzerrt,
+  // offsetHeight bleibt unabhängig davon die echte Layout-Höhe
+  const h = Math.max(stackBack.offsetHeight, stackFront.offsetHeight);
+  document.documentElement.style.setProperty('--stack-h', h + 'px');
+}
+syncStackHeight();
+window.addEventListener('resize', syncStackHeight);
+// Web-Font lädt evtl. erst nach der ersten Messung — Zeilenumbrüche
+// könnten sich dadurch minimal verschieben, einmal nachsynchronisieren
+document.fonts?.ready?.then(syncStackHeight);
+
 /** Auf schmalen Screens wird ein Ausschnitt der Tafel gezeigt statt alles
     zu schrumpfen — der Tisch läuft dann aus dem Bild heraus. */
 function fitTeaTable() {
@@ -497,8 +517,30 @@ function onOverlayKeydown(ev) {
   }
 }
 
+// Ohne Maus/Hover gibt es keine Vorschau der Rückseite vor dem Klick —
+// erster Tap dreht die Karte nur um (zeigt "Mehr Details"), erst ein
+// zweiter Tap auf dieselbe Karte öffnet das Overlay. Auf Geräten mit
+// echtem Hover (Desktop) hat man die Rückseite schon vor dem Klick
+// gesehen, da öffnet der erste Klick direkt.
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+let flippedCard = null;
+
 playCards.forEach((card) => {
-  card.addEventListener('click', () => openProject(card.dataset.project, card));
+  card.addEventListener('click', () => {
+    if (canHover) {
+      openProject(card.dataset.project, card);
+      return;
+    }
+    if (flippedCard === card) {
+      flippedCard.classList.remove('is-flipped');
+      flippedCard = null;
+      openProject(card.dataset.project, card);
+      return;
+    }
+    if (flippedCard) flippedCard.classList.remove('is-flipped');
+    card.classList.add('is-flipped');
+    flippedCard = card;
+  });
 });
 overlay?.querySelectorAll('[data-overlay-close]').forEach((el) => {
   el.addEventListener('click', closeProject);
