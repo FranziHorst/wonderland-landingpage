@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <!-- ?v= bei jeder Änderung an CSS/JS hochzählen — der lokale Server
        sendet keine Cache-Header, sonst lädt der Browser die alte Datei -->
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=39">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫖</text></svg>">
   <noscript><style>#preloader{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -372,6 +372,12 @@
        Über mich bleibt stehen, Kontakt schiebt sich darüber. -->
   <div class="stack">
 
+  <!-- Hoher, unsichtbarer Rahmen um die eigentliche (gepinnte) Section —
+       gleiches Muster wie bei den anderen gepinnten Szenen (.scene +
+       .scene-sticky): die Extra-Höhe hier ist reine Scrollstrecke, damit
+       "Über mich" lange genug angepinnt bleibt, um sie zu Ende zu lesen,
+       bevor Kontakt sich davorschiebt. -->
+  <div class="stack-back-wrap">
   <section class="section section-alt stack-back" id="ueber" data-chapter="05" data-chapter-name="Wer bin ich?">
     <div class="about">
       <div class="about-frame reveal">
@@ -401,6 +407,7 @@
       </div>
     </div>
   </section>
+  </div><!-- /stack-back-wrap -->
 
   <!-- ══════════ 06 · Kontakt + Footer ══════════
        Beide bilden zusammen die vordere Ebene: Sie schiebt sich als ein Stück

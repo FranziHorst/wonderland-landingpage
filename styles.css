@@ -38,7 +38,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 
 body {
   margin: 0;
@@ -680,6 +680,15 @@ body.loading, body.modal-open { overflow: hidden; }
    Parallax: Kontakt schiebt sich über „Über mich"
    ------------------------------------------------------------ */
 .stack { position: relative; }
+/* Gleiches Muster wie .scene + .scene-sticky: Der Wrapper ist deutlich
+   höher als die gepinnte Section selbst — die Extra-Höhe ist reine
+   Scrollstrecke, die "Über mich" länger angepinnt und lesbar hält,
+   bevor Kontakt sich davorschiebt. Ohne diesen Puffer dauerte die
+   Anpinn-Phase kaum eine halbe Viewport-Höhe. */
+.stack-back-wrap {
+  position: relative;
+  height: calc(var(--stack-h, 100svh) + 130vh);
+}
 
 /* Bleibt stehen und tritt dabei leicht in die Tiefe zurück.
    Volle Viewport-Höhe, damit beim Anpinnen keine Lücke entsteht. */
