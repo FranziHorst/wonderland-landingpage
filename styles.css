@@ -714,11 +714,14 @@ body.loading, body.modal-open { overflow: hidden; }
 }
 
 /* Schiebt sich als eigene Ebene darüber und deckt am Ende voll ab.
-   Volle Viewport-Höhe, sonst bleibt oben ein Rest von „Über mich" stehen.
+   Genau eine sichtbare Bildschirmhöhe: mehr wäre nutzloser Leerraum
+   („Über mich" dockt mit ihrem unteren Ende am Bildschirmrand an, sichtbar
+   ist also nie mehr als ein Viewport) und würde nur eine Lücke zwischen
+   den Social-Links und dem Footer aufreißen.
    Die Rundung läuft zum Schluss auf 0 aus, damit keine Ecken-Lücken bleiben. */
 .stack-front {
   position: relative; z-index: 1;
-  min-height: var(--stack-h, calc(100svh - var(--header-h)));
+  min-height: calc(100svh - var(--header-h));
   display: flex; flex-direction: column;
   background: var(--bg);
   border-top: 1px solid var(--border);
