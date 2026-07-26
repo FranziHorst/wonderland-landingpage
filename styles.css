@@ -140,7 +140,7 @@ body.loading, body.modal-open { overflow: hidden; }
 }
 .rabbit-runner {
   position: absolute; left: 1px; top: 12vh;
-  color: var(--ink-soft); background: var(--bg); padding: 5px 0;
+  color: var(--ink-soft); padding: 5px 0;
 }
 .rabbit-runner .lucide { width: 21px; height: 21px; }
 
