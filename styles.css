@@ -801,6 +801,17 @@ body.loading, body.modal-open { overflow: hidden; }
   }
   .nav-links a { font-size: 1.5rem; font-family: var(--font-display); color: var(--ink); }
   .site-header.menu-open .nav-links { opacity: 1; pointer-events: auto; z-index: 41; }
+  /* backdrop-filter macht den Header zum Bezugsrahmen für alles, was
+     darin position:fixed ist — das Menü-Overlay bemisst sich dann am
+     68px hohen Header statt am Viewport: Hintergrund deckt nur diesen
+     Streifen ab, die Menüpunkte stehen frei darüber. Solange das Menü
+     offen ist, deshalb kein Filter (die deckende Fläche liefert ohnehin
+     das Overlay selbst). */
+  .site-header.menu-open,
+  .site-header.menu-open.scrolled {
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    background: none; box-shadow: none;
+  }
   .nav-burger { display: grid; z-index: 42; }
   .nav-actions { margin-left: auto; }
   .btn-small { display: none; }
@@ -826,6 +837,11 @@ body.loading, body.modal-open { overflow: hidden; }
 }
 
 @media (max-width: 520px) {
+  /* Auf schmalen Screens ist die Section höher als der Viewport — allein
+     bis ihr Ende sichtbar ist, wird schon gescrollt. Der zusätzliche
+     Puffer darf hier deshalb viel kürzer sein, sonst passiert nach dem
+     Lesen erstmal lange gar nichts. */
+  .stack-gap { height: 15vh; }
   .hero-title { font-size: 2.05rem; }
   .hero-sub { font-size: 0.95rem; }
   .eyebrow { font-size: 0.65rem; letter-spacing: 0.14em; }
