@@ -380,8 +380,17 @@ let flyStart = null;
 /** Die Scroll-Engine setzt ein Inline-Transform mit Rotation — die übernehmen
     wir als Startwert, damit die Karte nicht sichtbar springt. */
 function readRotation(el) {
-  const m = /rotate\(([-\d.]+)deg\)/.exec(el.style.transform || '');
-  return m ? parseFloat(m[1]) : 0;
+  // Desktop dreht per inline transform (Scroll-Engine), Mobile per
+  // eigenständiger CSS-"rotate"-Property (siehe @media max-width:520px) —
+  // beide Fälle abdecken, sonst startet der Kartenklon beim Losfliegen
+  // sichtbar ungedreht und "springt".
+  const cssRotate = getComputedStyle(el).rotate;
+  if (cssRotate && cssRotate !== 'none') {
+    const m = /(-?[\d.]+)deg/.exec(cssRotate);
+    if (m) return parseFloat(m[1]);
+  }
+  const m2 = /rotate\(([-\d.]+)deg\)/.exec(el.style.transform || '');
+  return m2 ? parseFloat(m2[1]) : 0;
 }
 
 function cardGeometry(card) {

@@ -415,6 +415,11 @@ body.loading, body.modal-open { overflow: hidden; }
    Hover-Vorschau erhalten. */
 .project-overlay {
   position: fixed; inset: 0; z-index: 200;
+  /* iOS Safari berechnet "inset:0" bei fixed-Elementen sonst gegen den
+     vollen Layout-Viewport statt den sichtbaren Bereich — die Toolbar
+     überlagert dann den unteren Rand. Explizite Höhe erzwingt den
+     tatsächlich sichtbaren (kleinsten) Viewport. */
+  height: 100svh;
   display: grid; place-items: center;
   padding: 3vh 1.2rem;
   visibility: hidden;
@@ -650,7 +655,10 @@ body.loading, body.modal-open { overflow: hidden; }
 }
 .about-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .about-text h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
-.about-text p { color: var(--ink-soft); max-width: 54ch; }
+/* :not(.eyebrow) — sonst gewinnt diese Regel gegen die Akzentfarbe des
+   Eyebrows, weil beides Ein-Klassen-Selektoren gleicher Spezifität sind
+   und diese hier später im Stylesheet steht. */
+.about-text p:not(.eyebrow) { color: var(--ink-soft); max-width: 54ch; }
 .about-text strong { color: var(--ink); font-weight: 500; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 1.6rem 0 0; }
 .chips li {
@@ -808,7 +816,11 @@ body.loading, body.modal-open { overflow: hidden; }
   .deck {
     height: auto; display: flex; flex-direction: column; align-items: center;
   }
-  .play-card { position: static; transform: none !important; width: 220px; }
+  /* :not(.flying-card) — sonst fängt diese Regel auch den Kartenklon ein,
+     der beim Öffnen des Projekt-Overlays zum Slot fliegt, und blockt sein
+     JS-animiertes Transform komplett (position:static + !important
+     überstimmen sowohl fixed-Positionierung als auch Inline-Transform). */
+  .play-card:not(.flying-card) { position: static; transform: none !important; width: 220px; }
   .play-card:nth-child(1) { rotate: -6deg; }
   /* Negativer Abstand statt gap — die Karten überlappen sich wie im
      ursprünglichen Fächer, aber nur im Rand-/Eckenbereich: Der Versatz
