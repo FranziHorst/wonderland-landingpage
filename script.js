@@ -347,7 +347,7 @@ const PROJECTS = {
     title: 'Interaktive Web Experience',
     timeline: '6 Wochen',
     role: 'UX/UI Design & Research',
-    lead: 'Eine interaktive Messe-Experience für den Digital-Gipfel 2024 — eröffnet von Bundeskanzler Scholz sowie den Minister:innen Wissing und Habeck.',
+    lead: 'Eine interaktive Messe-Experience für den Digital-Gipfel 2024 — eröffnet von Bundeskanzler Scholz sowie den Ministern Wissing und Habeck.',
     challenge: 'Hochrangige Entscheider:innen und Messebesucher:innen mit einem komplexen technischen Thema erreichen — in wenigen Minuten und ohne Fachwissen vorauszusetzen.',
     approach: 'Enge Abstimmung mit Deutsche Bahn und schwarz digits definierte Kernbotschaften und Use Cases. Prototypen wurden unter Zeitdruck getestet und live unter Messebedingungen simuliert — gegliedert in drei Ebenen: Einführungsvideo, interaktive NFC-Use-Cases (AuditGPT, RiskGPT) und vertiefende Erklärvideos.',
     quote: 'Bei Präsentationen vor politischen Entscheider:innen darf nichts dem Zufall überlassen werden — jede Interaktion muss auf Anhieb funktionieren.',
