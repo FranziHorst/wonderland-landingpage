@@ -605,9 +605,9 @@ body.loading, body.modal-open { overflow: hidden; }
   background: rgba(255, 255, 255, 0.012);
 }
 .section-alt > * { max-width: var(--maxw); margin-inline: auto; }
-.section-head { max-width: 620px; margin: 0 auto 4rem; text-align: center; }
+.section-head { max-width: 900px; margin: 0 auto 4rem; text-align: center; }
 .section-head h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); }
-.section-sub { color: var(--ink-soft); margin: 0.9rem 0 0; }
+.section-sub { color: var(--ink-soft); margin: 0.9rem auto 0; max-width: 680px; }
 .section-sub + .section-sub { margin-top: 0.9rem; }
 
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
